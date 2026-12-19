@@ -1,0 +1,22 @@
+cluster,cluster_name,rank,Site_ID,basin,KG,AI,fs,T_mean,n_valid_months,n_years,frac_qc_high,omega_fu,score
+1,"Very humid cool, summer-wet",1,US-RO1,Upper Mississippi,Dfa,0.936,0.229,7.825,153,10.000,1.000,1.870,0.947
+1,"Very humid cool, summer-wet",2,US-NE1,Missouri,Dfa,1.248,0.166,10.470,223,18.000,1.000,2.287,0.912
+1,"Very humid cool, summer-wet",3,CA-CBO,Great Lakes,Dfb,0.925,0.209,6.829,256,14.000,1.000,2.042,0.860
+2,"Very humid warm, summer-wet",1,US-SP1,South Atlantic-Gulf,Cfa,0.996,0.000,21.163,193,8.000,1.000,1.751,0.973
+2,"Very humid warm, summer-wet",2,US-KS2,South Atlantic-Gulf,Cfa,1.071,0.000,22.778,64,3.000,1.000,2.345,0.880
+2,"Very humid warm, summer-wet",3,US-DPW,South Atlantic-Gulf,Cfa,1.030,0.000,22.963,42,2.000,1.000,2.830,0.800
+3,"Humid cold, snow-dominated, summer-wet",1,US-RPF,Alaska,Dfc,1.107,0.336,-3.919,99,3.000,1.000,1.807,0.908
+3,"Humid cold, snow-dominated, summer-wet",2,US-BZB,Alaska,Dfc,1.412,0.307,-1.770,84,2.000,1.000,1.620,0.783
+3,"Humid cold, snow-dominated, summer-wet",3,US-EML,Alaska,Dfc,0.945,0.407,-3.577,99,1.000,1.000,1.694,0.775
+4,"Dry sub-humid cool, snow-dominated, winter-wet",1,US-RWS,Pacific Northwest,Dsa,3.054,0.328,9.397,62,5.000,1.000,1.731,0.904
+4,"Dry sub-humid cool, snow-dominated, winter-wet",2,US-VAR,California,Csa,1.724,0.053,15.542,226,16.000,1.000,1.337,0.728
+4,"Dry sub-humid cool, snow-dominated, winter-wet",3,US-CF1,Pacific Northwest,Csa,1.903,0.245,10.384,28,1.000,1.000,1.882,0.680
+5,"Semi-arid cool, snow-dominated",1,US-FWF,Lower Colorado,Dsb,1.883,0.488,7.794,59,3.000,1.000,1.618,0.647
+5,"Semi-arid cool, snow-dominated",2,US-NR1,Missouri,Dfc,1.328,0.687,1.237,199,10.000,1.000,2.898,0.647
+5,"Semi-arid cool, snow-dominated",3,US-VCM,Rio Grande,Dfb,2.793,0.363,7.799,136,7.000,1.000,,0.812
+6,"Semi-arid warm, winter-wet",1,US-TW1,California,Csa,2.887,0.000,16.366,98,6.000,1.000,,0.946
+6,"Semi-arid warm, winter-wet",2,US-BI2,California,Csa,2.887,0.000,16.366,31,1.000,1.000,,0.785
+6,"Semi-arid warm, winter-wet",3,US-LIN,California,BSk,4.532,0.011,17.691,12,,1.000,,0.538
+7,Semi-arid warm,1,US-SRM,Lower Colorado,BSk,4.019,0.034,16.713,191,15.000,1.000,1.859,0.925
+7,Semi-arid warm,2,US-WKG,Lower Colorado,BSk,4.675,0.030,17.051,188,15.000,1.000,1.646,0.825
+7,Semi-arid warm,3,US-WHS,Lower Colorado,BSk,4.994,0.030,17.343,150,12.000,1.000,1.670,0.725

@@ -1,0 +1,96 @@
+# =====================================================================
+# Multi-climate ETa project — central configuration
+# All paths are absolute or relative to the project root (multiclimate_eta/)
+# =====================================================================
+
+paths:
+  flux_pkl_dir: "not-needed-for-phase3"                 # 19 HUC2 pickles (FLUXNET FULLSET DD)
+  isimip_hist_dir: "not-needed-for-phase3"
+  station_shp: "not-needed-for-phase3"
+  huc2_shp: "not-needed-for-phase3"
+  badm_dir: "not-needed-for-phase3"           # AMF_*_BASE-BADM_*.zip (IGBP, site metadata) — external drive
+  flux_zip_dir: "not-needed-for-phase3"    # raw AMF_*_FLUXNET_FULLSET_*.zip (sub-daily QC reconstruction)
+  igbp_csv: "data/external/site_igbp.csv"   # optional manual table Site_ID,IGBP (used if present)
+  co2_url: "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_gl.csv"
+  external_dir: "data/external"
+  interim_dir: "data/interim"
+  processed_dir: "data/processed"
+  out_dir: "outputs/phase0"
+
+period:
+  isimip_start: 1991
+  isimip_end: 2019          # ISIMIP3a GSWP3-W5E5 obsclim ends 2019
+
+qc:
+  # FLUXNET DD *_QC = fraction (0-1) of measured + good-quality gap-filled half-hours in the day
+  le_qc_month_threshold: 0.70     # monthly mean LE_F_MDS_QC required for a valid month (default; sensitivity tested)
+  qc_sensitivity: [0.0, 0.5, 0.6, 0.7, 0.8, 0.9]
+  # LE_F_MDS_QC is entirely missing for 58 towers (and for some years at 191 others) in the pickles
+  # although LE and TA_F_QC exist -> treated as "unknown" quality, kept and flagged (qc_class).
+  accept_missing_qc: true
+  et_daily_min: -1.0              # mm/d; daily ET outside [min,max] treated as invalid
+  et_daily_max: 15.0
+  min_days_fraction: 1.0          # fraction of calendar days with ET needed in a month (1.0 = complete month)
+  min_valid_months_site: 12       # sites with fewer valid months are flagged "short_record"
+
+pet:
+  albedo: 0.23                    # FAO-56 reference grass
+  wind_height_m: 10.0             # ISIMIP sfcwind is 10 m wind
+  priestley_taylor_alpha: 1.26
+  rs_rso_clip: [0.3, 1.0]         # FAO-56 bounds for relative shortwave radiation
+
+phase1:
+  out_dir: "outputs/phase1"
+  data_dir: "data/processed/phase1"
+  # scalar descriptors used by the classical (descriptor-based) clustering; all computable from ISIMIP3b too
+  descriptors: ["log_AI", "fs", "SI_P", "r_P_PET", "T_mean", "T_amp", "log_P", "Rs_mean", "VPD_mean"]
+  k_range: [3, 12]
+  k: null                       # null = automatic selection (rules below); set an integer to override
+  min_sites_per_cluster: 8
+  min_well_observed_sites: 3    # sites with >= well_observed_months valid months, needed for leave-site-out
+  well_observed_months: 24
+  min_stability_ari: 0.60
+  k_tolerance_rel: 0.05         # parsimony: smallest admissible k whose external score >= (1 - tol) * best
+  n_bootstrap: 200
+  autoencoder:
+    seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    latent_dim: 4
+    hidden: [64, 32]
+    dropout: 0.10
+    lr: 0.001
+    weight_decay: 0.0001
+    epochs: 400
+    batch_size: 256
+    val_fraction_sites: 0.15
+    patience: 40
+  n_representatives: 3
+
+phase2:
+  out_dir: "outputs/phase2"
+  data_dir: "data/processed/phase2"
+  snow_ddf: 3.0               # degree-day factor (mm degC-1 d-1) for liquid water input = rain + melt
+  snow_t0: 0.0
+  n_spatial_folds: 10         # StratifiedGroupKFold: groups = ISIMIP 0.5° cells, strata = Phase-1 cluster
+  n_temporal_blocks: 3        # contiguous year blocks per tower ("gauged" scenario)
+  min_years_temporal: 2       # towers need valid months in >= 2 distinct years for temporal CV
+  dwbm_bounds: {a1: [0.05, 0.95], a2: [0.05, 0.95], log10_smax: [0.5, 3.3]}
+  dwbm_spinup_months: 12
+
+targets:
+  primary: ET_mds          # maximal coverage (220 towers); decided 2026-11-29
+  sensitivity: ET_corr     # energy-balance-closure corrected (167 towers)
+
+random_seed: 42
+
+phase3:
+  out_dir: "outputs/phase3"
+  data_dir: "data/processed/phase3"
+  tiers: ["T1", "T2", "T3", "T4"]          # data tiers, see src/utils/ml.py
+  scenarios: ["temporal", "spatial_global"] # same folds as Phase 2
+  optuna_trials: 15                         # TPE trials per (model, scenario, tier, outer split) - nested CV
+  inner_folds: 3                            # inner grouped (grid-cell) folds for tuning
+  nn_seeds: [0, 1, 2]                       # neural networks: ensemble mean over seeds
+  nn_max_epochs: 200
+  nn_patience: 20
+  tabpfn_context: 10000                     # TabPFN v2 context rows (stratified by tower; >= training size = all rows). GPU recommended
+  tabpfn_estimators: 4

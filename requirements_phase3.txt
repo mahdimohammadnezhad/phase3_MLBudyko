@@ -1,0 +1,18 @@
+# Phase 3 (data-driven models) - tested with Python 3.12 (also works with 3.10-3.12)
+# Versions in comments = exact versions used on the project laptop.
+numpy>=1.26            # 2.5.5
+pandas>=2.1            # 2.3.3
+pyarrow>=14            # 26.0.1
+scipy>=1.11            # 1.18.1
+scikit-learn>=1.6      # 1.6.1  (GroupKFold(shuffle=True) needs >= 1.6)
+PyYAML>=6              # 6.0.4
+matplotlib>=3.8        # 3.11.2
+joblib>=1.3            # 1.6.0
+optuna>=3.5            # 5.1.0
+lightgbm>=4.3          # 4.7.0
+xgboost>=2.0           # 3.4.1
+catboost>=1.2          # 1.2.10
+ngboost>=0.5           # 0.6.1
+# torch: install separately to get the CPU or CUDA build that fits the machine (see the guide)
+# torch>=2.2           # 2.15.0
+# optional, only for TabPFN (step 3):  pip install "tabpfn==2.0.9"
